@@ -1,0 +1,6 @@
+Modelo,Evaluación,RMSE,MAE
+"ARIMA(0, 1, 2)",multipaso (27 trim.),36.88,31.59
+Baseline último valor,multipaso (27 trim.),31.6,27.18
+Baseline media train,multipaso (27 trim.),49.87,42.4
+"ARIMA(0, 1, 2)",un paso adelante,31.2,25.67
+Baseline «igual que el anterior»,un paso adelante,32.33,23.69

@@ -1,0 +1,8 @@
+Exógena,Coeficientes (p-valor),AIC,RMSE_test,MAE_test
+(ninguna: ARIMA),-,2155.474,36.879,31.589
+entropia_media,entropia_media: 19.198 (p=0.000),2140.5,35.115,29.473
+ttr100_medio,ttr100_medio: 6.961 (p=0.596),2157.371,36.792,31.553
+n_words_medio (longitud),n_words_medio: 0.117 (p=0.000),2130.275,39.225,32.392
+sentimiento_medio,sentimiento_medio: -15.021 (p=0.134),2155.219,36.381,30.959
+post1990,post1990: 6.156 (p=0.804),2157.242,36.937,31.633
+entropia + longitud,entropia_media: 11.295 (p=0.014); n_words_medio: 0.094 (p=0.000),2127.033,37.338,30.756

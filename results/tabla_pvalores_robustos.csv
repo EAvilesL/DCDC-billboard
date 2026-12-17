@@ -1,0 +1,8 @@
+Contraste,Efecto,p-valor,p-valor (texto)
+Logit canción: explicit ~ año (SE por año),OR = 2.15 por década,4.610070291834533e-54,4.6e-54
+Logit canción: explicit ~ post1990 (SE por año),OR = 15.9,2.5756395385185373e-31,2.6e-31
+"OLS trimestral: tendencia, HAC(8)",+10.4 pp por década,4.283162895384094e-21,4.3e-21
+"OLS trimestral: antes/después 1990, HAC(8)",+38.3 pp,1.8559150687896088e-13,1.9e-13
+Mann-Kendall modificado (Hamed-Rao),tau = 0.42,3.3617923228090874e-05,3.4e-05
+"Quiebre estimado (2001) vs. ruido AR(1), 5000 simulaciones",R² = 0.476,0.0001999600079984003,< 0.0002
+"Zivot-Andrews (H0: raíz unitaria, con 1 quiebre)",quiebre en 2000Q3,1e-05,1.0e-05

@@ -1,0 +1,16 @@
+Elemento,Valor
+Trimestres analizados,266
+ADF nivel (p-valor),0.6429
+ADF 1ª diferencia (p-valor),0.0
+Amplitud estacional (puntos),3.92
+Mejor ARIMA (AIC),"(0, 1, 2)"
+RMSE test multipaso,36.88
+RMSE baseline último valor,31.6
+RMSE un paso adelante,31.2
+"RMSE un paso, baseline",32.33
+Quiebre estimado,2001-01-01
+Logit canción: OR por década,2.15
+Logit canción: p-valor (SE por año),4.6e-54
+OLS tendencia HAC: p-valor,4.3e-21
+Mann-Kendall (Hamed-Rao): p-valor,3.4e-05
+Quiebre vs. simulación: p-valor,< 0.0002
