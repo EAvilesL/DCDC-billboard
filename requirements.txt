@@ -1,0 +1,11 @@
+# Dependencias para ejecutar los tres notebooks (Python 3.10 o superior)
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14.0            # lectura/escritura de .parquet
+scipy>=1.11
+scikit-learn>=1.3        # LDA (tópicos) y métricas
+statsmodels>=0.14        # ARIMA, SARIMAX, ADF, Ljung-Box, Zivot-Andrews, logit
+pymannkendall>=1.4       # test de Mann-Kendall modificado
+vaderSentiment>=3.3      # sentimiento de las letras (P2-02_03)
+matplotlib>=3.8
+jupyter>=1.0             # para abrir y ejecutar los notebooks

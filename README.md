@@ -1,151 +1,120 @@
----
-language:
-  - en
-license: cc-by-4.0
-task_categories:
-  - tabular-classification
-  - text-classification
-  - text-generation
-  - other
-task_ids:
-  - multi-class-classification
-  - topic-classification
-pretty_name: Billboard Hot 100 Number Ones (1958-2025)
-size_categories:
-  - 1K<n<10K
-source_datasets:
-  - extended|other-tidytuesday
-tags:
-  - music
-  - billboard
-  - hot-100
-  - charts
-  - musicology
-  - music-information-retrieval
-  - audio-features
-  - lyrics
-  - cultural-analysis
-  - music-history
-  - tidytuesday
-  - fair-data
-  - explicit-content
-  - demographics
-  - tabular
-  - csv
-configs:
-  - config_name: default
-    data_files:
-      - split: billboard
-        path: data/raw/billboard.csv
-      - split: topics
-        path: data/raw/topics.csv
----
+# Evolución del contenido explícito en las canciones #1 del Billboard Hot 100 (1958-2024)
 
-# Billboard Hot 100 Number Ones (1958 – 2025)
+Proyecto de la asignatura **Descubrimiento de Conocimiento en Datos Complejos**. Estudia, con series temporales, si el contenido explícito de las canciones que llegan al número 1 del Billboard Hot 100 ha aumentado desde 1958 y cuándo cambia el patrón.
 
-## Dataset Summary
+- **Dataset (Hugging Face):** <https://huggingface.co/datasets/EAvilesL/Billboard_Songs>
+- **Código (GitHub):** <https://github.com/EAvilesL/DCDC-billboard>
+- **Informe final:** [`report/`](report/)
 
-Este dataset reúne **información exhaustiva y estructurada sobre cada canción que alcanzó el puesto #1 en la lista Billboard Hot 100** de Estados Unidos, cubriendo el periodo comprendido entre el **4 de agosto de 1958** (con *"Poor Little Fool"* de Ricky Nelson) y el **11 de enero de 2025**.
+## Hipótesis
 
-El dataset fue compilado originalmente por **Chris Dalla Riva** como parte de la investigación para su libro *"Uncharted Territory: What Numbers Tell Us about the Biggest Hit Songs and Ourselves"* y su newsletter *"Can't Get Much Higher"*. Durante siete años, el autor escuchó y catalogó cada canción número uno, registrando una cantidad extraordinaria de información musical, comercial, demográfica, lírica y de audio features.
+> La presencia de contenido explícito en los #1 del Billboard no sigue una distribución aleatoria en el tiempo, sino que presenta un punto de inflexión a partir de los años 90. Además, este crecimiento estaría relacionado con factores sociodemográficos y con un cambio en su relación con la permanencia en el #1 (`weeks_at_number_one`) y la riqueza léxica en el siglo XXI.
 
-Esta versión ha sido **curada por Jen Richmond (R-Ladies Sydney)** y publicada como parte del proyecto **TidyTuesday** del 26 de agosto de 2025. Se distribuye en dos archivos complementarios:
+El análisis de series temporales (Entrega 3) contrasta tres partes: **H1** (la serie no es aleatoria), **H2** (hay un punto de inflexión desde los 90) y **H3** (relación con la riqueza léxica). Los factores sociodemográficos y la permanencia en el #1 requieren otro análisis, a nivel de canción.
 
-- `billboard.csv`: dataset principal con 103 variables por canción.
-- `topics.csv`: diccionario de los temas líricos utilizados en `billboard.csv`.
+## Resultados principales
 
-### Objetivo del análisis
-
-Este proyecto forma parte del curso `Descubrimiento de conocimientos de datos complejos` y busca **estudiar la evolución del contenido explícito (`explicit`) en los hits #1 de Billboard** y su posible relación con:
-
-1.  La **década** en la que la canción alcanzó el #1.
-2.  El **perfil demográfico del artista** (sexo: `artist_male`; raza: `artist_white`, `artist_black`).
-3.  El **perfil demográfico de los productores** (sexo: `producer_male`; raza: `producer_white`).
-4.  El **éxito comercial** medido en semanas en el #1 (`weeks_at_number_one`) y rating crítico (`overall_rating`).
-
-### Preguntas de investigación
-
-Estas son las preguntas concretas que este análisis pretende responder:
-
-1.  **Evolución temporal del contenido explícito:** ¿Cómo ha cambiado la proporción de canciones #1 con contenido explícito (`explicit = 1`) desde 1958 hasta 2025? ¿Se observa un aumento sostenido por década?
-
-2.  **Artistas y explicit:** ¿Existe una diferencia significativa en la proporción de canciones explícitas entre artistas masculinos (`artist_male = 1`), femeninos (`artist_male = 0`) o mixtos (`artist_male = 2`)? ¿Se ha reducido esa brecha con el tiempo?
-
-3.  **Raza del artista y explicit:** ¿Son los artistas negros (`artist_black = 1`) más propensos a tener hits #1 con contenido explícito que los artistas blancos (`artist_white = 1`)? ¿Cómo ha evolucionado esta relación por década?
-
-4.  **Productores y explicit:** ¿Existe una correlación entre el perfil demográfico de los productores (`producer_male`, `producer_white`) y la presencia de contenido explícito en las canciones? ¿El cambio en la composición demográfica de los productores a lo largo del tiempo explica parte del aumento de contenido explícito?
-
-5.  **Explicit y éxito comercial:** ¿Las canciones con contenido explícito tienen un rendimiento distinto en el chart que las no explícitas? Concretamente:
-    - ¿Tienen más o menos `weeks_at_number_one`?
-    - ¿Tienen mayor o menor `overall_rating`?
-    - ¿Son más o menos divisivas (`divisiveness`)?
-
-6.  **Interacción entre variables:** ¿Existe una interacción entre década, demografía (artistas y productores) y contenido explícito a la hora de predecir el éxito comercial de un hit #1?
-
-7.  **Temas líricos y explicit:** ¿Qué temas líricos (`lyrical_topic`) están más asociados con contenido explícito? ¿Han cambiado estos temas por década?
-
-8.  **Artefactos históricos:** ¿Cómo afectan eventos culturales clave (aparición del hip-hop en los 80-90, era del streaming post-2010) al contenido explícito y al perfil demográfico de los artistas y productores #1?
-
-### Detalles clave
-
-| Atributo | Valor |
+| Parte | Resultado |
 | :--- | :--- |
-| **Autor original** | Chris Dalla Riva |
-| **Curaduría TidyTuesday** | Jen Richmond (R-Ladies Sydney) |
-| **Fuente** | [TidyTuesday 2025-08-26](https://github.com/rfordatascience/tidytuesday) |
-| **Idioma principal** | Inglés (con títulos y letras en otros idiomas) |
-| **Tamaño** | 347 canciones × 103 variables |
-| **Periodo** | 1958-08-04 → 2025-01-11 |
-| **Formato** | CSV (UTF-8) |
-| **Licencia** | CC BY 4.0 |
-| **Contexto académico** | Proyecto de `Descubrimiento de conocimientos de datos complejos` |
+| **Evolución** | El porcentaje de #1 explícitos pasa de 0 % en los 50 a 60,1 % en los 2000 y 58,0 % en los 2020. |
+| **H0** («el % de explícitas no cambia con el tiempo») | **Se rechaza** con todos los métodos probados. Regresión logística por canción: OR = 2,15 por década (IC 95 %: 1,95–2,37; p ≈ 5·10⁻⁵⁴). Regresión trimestral con errores HAC: +10,4 puntos por década (p ≈ 4·10⁻²¹). Mann-Kendall modificado: p ≈ 3·10⁻⁵. |
+| **H1** | Apoyada. La serie no es ruido aleatorio y el ARIMA(0,1,2) deja residuos de ruido blanco. |
+| **H2** | Apoyada con matiz. Los 90 son una etapa de transición (media 18,6 %); el cambio se consolida en **2001** (R² = 0,476 frente a 0,354 del corte en 1990), y simulando series sin cambio ese quiebre no es un artefacto de buscarlo (p < 0,0002). |
+| **H3** | Parcial. La entropía léxica se asocia con el % de explícitas, pero depende de la longitud de las letras (las explícitas tienen ~500 palabras frente a ~280). |
+| **Predicción** | El ARIMA no mejora al baseline «último valor» en predicción multipaso (RMSE 36,88 frente a 31,60). El valor del análisis está en contrastar la hipótesis, no en predecir. |
 
----
+**Veredicto: la hipótesis se matiza.** El aumento es real y no atribuible al azar, pero se consolida en torno a 2001 y no en 1990, y la relación con la riqueza léxica no puede separarse de la longitud de las letras.
 
-## Supported Tasks and Leaderboards
+## Datos
 
-| Tarea | Descripción |
-| :--- | :--- |
-| **Clasificación de contenido explícito** | Predecir `explicit` a partir de features musicales, demográficas y temporales. |
-| **Análisis de tendencias temporales** | Estudiar la evolución de BPM, tonalidad, energía, "happiness", duración y contenido explícito por década. |
-| **Predicción de éxito comercial** | Modelar `weeks_at_number_one` o `overall_rating` a partir de metadatos, demografía y features musicales. |
-| **Análisis demográfico** | Estudiar la representación de género (`artist_male`, `producer_male`), raza (`artist_white`, `artist_black`, `producer_white`) y su evolución temporal. |
-| **Topic modeling sobre letras** | Detectar tópicos recurrentes en `lyrics` y cruzarlos con `lyrical_topic` y `explicit`. |
-| **Análisis de sentimiento** | A partir de `happiness`, `lyrical_topic` y `lyrics`. |
-| **Análisis de estructura musical** | Estudiar la evolución de `song_structure`, `time_signature`, `length_sec`. |
-| **Análisis de instrumentación** | Detectar qué instrumentos han sido más frecuentes en cada década. |
-| **Análisis de asociaciones culturales** | Estudiar la relación entre canciones y películas, TV, teatro o Eurovisión. |
-
-No existe un leaderboard oficial asociado, pero se anima a la comunidad a publicar resultados en el Hub.
-
----
-
-## Languages
-
-El dataset está compuesto principalmente por **textos en inglés** (`song`, `artist`, `lyrics`), reflejando el predominio anglosajón del chart estadounidense. Sin embargo, contiene también:
-
-- **Italiano:** *"Nel Blu Dipinto Di Blu"* (Domenico Modugno, 1958).
-- **Español:** *"La Bamba"* (Los Lobos, 1987), *"Macarena"* (Los Del Rio, 1996), *"Despacito"* (Luis Fonsi & Daddy Yankee, 2017).
-- **Francés:** *"Dominique"* (The Singing Nun, 1963).
-- **Japonés:** *"Sukiyaki"* (Kyu Sakamoto, 1963).
-- **Alemán:** *"99 Luftballons"* (Nena).
-
-La columna `foreign_language` permite filtrar los registros con idiomas distintos del inglés.
-
----
-
-## How to Use
-
-### Carga con `datasets` (Hugging Face)
+El dataset original (1.177 canciones × 105 variables, del 4 de agosto de 1958 al 11 de enero de 2025) lo compiló Chris Dalla Riva y lo curó Jen Richmond para [TidyTuesday (2025-08-26)](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-08-26). Está publicado sin modificar en Hugging Face, y su tarjeta (licencia, estructura, aplicación de los principios FAIR) está en [`huggingface/README.md`](huggingface/README.md).
 
 ```python
 from datasets import load_dataset
+billboard = load_dataset("EAvilesL/Billboard_Songs", "billboard", split="train")
+```
 
-dataset = load_dataset("<<TU_USUARIO_HF>>/billboard-number-one-hits")
+| Carpeta | Contenido |
+| :--- | :--- |
+| `data/raw/` | `billboard.csv` (original) y `topics.csv` (lista de temas líricos). |
+| `data/processed/` | Salidas de los notebooks de limpieza e indicadores, en CSV y Parquet. |
 
-billboard = dataset["billboard"]
-print(billboard[0])
-print(f"Total de canciones: {billboard.num_rows}")
+## Estructura del repositorio
 
-topics = dataset["topics"]
-print(topics[0])
+```
+DCDC-billboard/
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── raw/                      billboard.csv, topics.csv
+│   └── processed/                billboard_clean, billboard_subset, billboard_songs_enriched, billboard_weekly
+├── notebooks/
+│   ├── P2-01_cleaning.ipynb      Limpieza y selección de variables
+│   ├── P2-02_03_indicadores.ipynb Indicadores y serie trimestral
+│   ├── P3-01_temporal.ipynb      Análisis temporal y contraste de hipótesis
+│   └── indicators/               CSV de indicadores (salida de P2-02_03)
+├── results/                      Figuras (fig1-fig11) y tablas (tabla_*.csv) definitivas
+├── report/                       Informe final
+└── huggingface/README.md         Tarjeta del dataset publicada en Hugging Face
+```
+
+## Cómo reproducir los resultados
+
+Probado con Python 3.13 (se recomienda 3.10 o superior).
+
+```bash
+git clone https://github.com/EAvilesL/DCDC-billboard.git
+cd DCDC-billboard
+python -m venv .venv
+source .venv/bin/activate          # En Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cd notebooks
+jupyter notebook                   # y ejecutar los tres notebooks, en este orden
+```
+
+**Los notebooks deben ejecutarse desde la carpeta `notebooks/`**, porque leen los datos con rutas relativas (`../data/...`).
+
+| Orden | Notebook | Entrada | Salida |
+| :--- | :--- | :--- | :--- |
+| 1 | `P2-01_cleaning.ipynb` | `data/raw/billboard.csv` | `data/processed/billboard_clean.*`, `billboard_subset.csv` |
+| 2 | `P2-02_03_indicadores.ipynb` | `data/processed/billboard_clean.*` | `data/processed/billboard_songs_enriched.*`, `billboard_weekly.*`, `notebooks/indicators/*.csv` |
+| 3 | `P3-01_temporal.ipynb` | `notebooks/indicators/indicator_quarterly.csv`, `data/processed/*` | `results/*.png` y `results/*.csv` |
+
+Los datos procesados ya están incluidos, así que se puede ejecutar directamente el tercer notebook sin repetir los otros dos. Para ejecutarlos todos desde la terminal, sin abrir Jupyter:
+
+```bash
+cd notebooks
+for nb in P2-01_cleaning P2-02_03_indicadores P3-01_temporal; do
+  jupyter nbconvert --to notebook --execute --inplace $nb.ipynb
+done
+```
+
+Los tres notebooks tardan alrededor de un minuto en total. Las simulaciones usan semilla fija (`default_rng(42)`) y el modelo LDA es determinista, por lo que se obtienen las mismas cifras en cada ejecución.
+
+## Resultados (`results/`)
+
+| Fichero | Contenido |
+| :--- | :--- |
+| `fig1_indicadores_tiempo.png` | Evolución trimestral de los cuatro indicadores. |
+| `fig2_topicos_tiempo.png` | Proporción de tópicos LDA por trimestre. |
+| `fig3_descomposicion.png` | Descomposición en tendencia, estacionalidad y residuo. |
+| `fig4_acf_pacf.png` | ACF y PACF de la serie diferenciada. |
+| `fig5_prediccion_vs_real.png` | Predicción multipaso del ARIMA frente al test. |
+| `fig6_punto_inflexion.png` | Corte de 1990 frente al quiebre estimado (2001). |
+| `fig7_heatmap_aic_bic.png` | Selección del orden (p, q) del ARIMA. |
+| `fig8_anomalias_residuos.png` | Residuos estandarizados y trimestres anómalos. |
+| `fig9_entropia_vs_longitud.png` | Longitud de las letras y entropía léxica. |
+| `fig10_indicadores_por_decada.png` | Indicadores medios por década. |
+| `fig11_comparacion_sarimax.png` | Efecto de cada variable exógena sobre AIC y RMSE. |
+| `tabla_pvalores_robustos.csv` | Contrastes de H0 robustos a la autocorrelación. |
+| `tabla_quiebre.csv`, `tabla_arima.csv`, `tabla_metricas.csv`, `tabla_sarimax.csv`, `tabla_anomalias.csv`, `tabla_indicadores_por_decada.csv`, `resumen_clave.csv` | Tablas de apoyo del análisis temporal. |
+
+## Limitaciones
+
+Solo se analizan canciones #1 (unas 3 a 5 por trimestre, por lo que los porcentajes trimestrales son muy sensibles a cada canción); `explicit` es una variable binaria cuyo criterio depende de la época; el sentimiento (VADER) y la entropía léxica son medidas imperfectas; y los factores sociodemográficos y `weeks_at_number_one` quedan fuera del análisis de series temporales. El detalle está en el informe.
+
+## Autoría y licencia
+
+Autores: **David Palomera Martín, Elena Avilés Llamas, Raquel Pérez Bermúdez y Paola Merino Rodrigo**.
+
+Los datos se distribuyen bajo **CC BY 4.0**; los créditos de la fuente original del repositorio TidyTuesday del que se toman los datos funcionan con una licencia CC0 1.0.
